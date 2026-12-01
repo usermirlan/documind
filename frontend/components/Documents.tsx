@@ -1,5 +1,6 @@
 "use client";
 
+import { ReadingInline } from "./DocLoaders";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, useTransition } from "react";
 import { addSamples, createChat, deleteDocument, listDocuments } from "@/app/actions";
@@ -59,8 +60,10 @@ export default function Documents({ initial, maxMb }: { initial: Doc[]; maxMb: n
         onDrop={(e) => { e.preventDefault(); setOver(false); upload(e.dataTransfer.files); }}
         className={`flex flex-col items-center gap-2 rounded-2xl border-2 border-dashed px-6 py-10 text-center transition ${over ? "border-accent bg-accent-soft" : "border-line bg-card hover:border-accent/60"}`}
       >
+        {uploading ? <ReadingInline label={d.docs.uploading} /> : <>
         <span className="font-serif text-3xl">⇪</span>
-        <span className="font-medium">{uploading ? d.docs.uploading : d.docs.drop}</span>
+        <span className="font-medium">{d.docs.drop}</span>
+        </>}
         <span className="text-sm text-dim">{d.docs.formats(maxMb)}</span>
       </button>
       <input ref={input} type="file" multiple hidden accept=".pdf,.docx,.txt,.md"

@@ -1,5 +1,6 @@
 "use client";
 
+import { DeckLoader } from "./DocLoaders";
 import {
   ChevronDown, ChevronUp, Copy, Download, FileText, ImageOff, ImagePlus, LoaderCircle, PanelLeft, PanelRight,
   Play, Plus, Share2, Sparkles, Trash2, Wand2, X,
@@ -141,7 +142,8 @@ export default function DeckEditor({ initial, onEditOutline }: { initial: Presen
       )}
 
       {err && <p role="alert" className="flex items-center justify-between rounded-lg border border-bad/30 bg-bad/5 px-3 py-2 text-sm text-bad">{err}<button onClick={() => setErr(null)}><X size={14} /></button></p>}
-      {generating && <p className="flex items-center gap-2 text-sm text-accent"><LoaderCircle size={16} className="animate-spin" /> {e.streaming(slides.length, p.n_slides)}</p>}
+      {generating && slides.length === 0 && <DeckLoader labels={d.loader.deck} />}
+      {generating && slides.length > 0 && <p className="flex items-center gap-2 text-sm text-accent"><LoaderCircle size={16} className="animate-spin" /> {e.streaming(slides.length, p.n_slides)}</p>}
       {!generating && pendingImages > 0 && <p className="flex items-center gap-2 text-sm text-dim"><LoaderCircle size={14} className="animate-spin" /> {e.imagesPending(pendingImages)}</p>}
 
       <div className="flex gap-4">

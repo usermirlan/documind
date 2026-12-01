@@ -1,5 +1,6 @@
 "use client";
 
+import { ReadingInline } from "./DocLoaders";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
@@ -190,7 +191,7 @@ export default function Chat({ chat, docs }: { chat: ChatT; docs: Doc[] }) {
                 {live.phase !== "done" && (
                   <div className="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-ink px-4 py-2.5 whitespace-pre-wrap text-paper">{live.question}</div>
                 )}
-                {live.phase === "search" && <p className="animate-pulse text-sm text-dim">{d.chat.thinking}</p>}
+                {live.phase === "search" && <ReadingInline label={d.chat.thinking} />}
                 {live.text && (
                   <Answer text={live.text} streaming={live.phase === "write"} onCite={(n) => setSelected({ sources: live.sources, n, q: live.question })} />
                 )}

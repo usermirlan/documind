@@ -1,5 +1,6 @@
 "use client";
 
+import { DeckLoader } from "./DocLoaders";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { createPresentation } from "@/app/actions";
@@ -110,6 +111,7 @@ export default function NewPresentation({ docs }: { docs: Doc[] }) {
       </fieldset>
 
       {error && <p role="alert" className="text-sm text-bad">{error}</p>}
+      {pending && <DeckLoader labels={d.loader.deck} />}
       <button disabled={!valid || pending} className="self-start rounded-lg bg-accent px-6 py-3 font-medium text-white hover:brightness-110 disabled:opacity-40">
         {pending ? "…" : d.pres.makeOutline}
       </button>

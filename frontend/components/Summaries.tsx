@@ -1,5 +1,6 @@
 "use client";
 
+import { ReadingLoader } from "./DocLoaders";
 import { useEffect, useState, useTransition } from "react";
 import { createSummary, deleteSummary, getSummary } from "@/app/actions";
 import { ago } from "@/lib/format";
@@ -122,7 +123,7 @@ export default function Summaries({ docs, initial }: { docs: Doc[]; initial: Sum
               <div className="border-t border-line p-4">
                 {s.status === "ready" && <Result s={s} />}
                 {s.status === "error" && <p className="text-sm text-bad">{s.error}</p>}
-                {s.status === "working" && <p className="animate-pulse text-dim">{d.sum.working}</p>}
+                {s.status === "working" && <ReadingLoader labels={d.loader.read} />}
                 <button onClick={() => start(async () => { await deleteSummary(s.id); setList((l) => l.filter((x) => x.id !== s.id)); })}
                   className="mt-4 text-xs text-dim hover:text-bad">{d.sum.delete}</button>
               </div>
